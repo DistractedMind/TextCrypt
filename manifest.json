@@ -1,0 +1,15 @@
+{
+  "name": "Pocket Crypto Engine",
+  "short_name": "PocketCrypto",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#f4f5f7",
+  "theme_color": "#007aff",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2092/2092663.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
