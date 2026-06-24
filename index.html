@@ -171,16 +171,23 @@ function togglePass() {
     }
 }
 
-function copyToClipboard() {
-    const textarea = document.getElementById('textData');
-    textarea.select();
-    textarea.setSelectionRange(0, 99999); // Mobile optimization
-    navigator.clipboard.writeText(textarea.value);
-    
+async function copyToClipboard() {
+    const text = document.getElementById('textData').value;
     const copyBtn = document.querySelector('.btn-utility');
-    const originalText = copyBtn.textContent;
-    copyBtn.textContent = "Copied!";
-    setTimeout(() => copyBtn.textContent = originalText, 1500);
+    
+    try {
+        // Direct, silent copy without jumping focus or selecting text
+        await navigator.clipboard.writeText(text);
+        
+        // UI Feedback
+        const originalText = copyBtn.textContent;
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => copyBtn.textContent = originalText, 1500);
+    } catch (err) {
+        // Fallback or error handling (e.g., if user denies clipboard permissions)
+        console.error("Failed to copy: ", err);
+        alert("Could not copy automatically. Please copy text manually.");
+    }
 }
 
 // argon2-browser
